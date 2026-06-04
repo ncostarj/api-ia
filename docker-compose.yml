@@ -1,0 +1,18 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    volumes:
+      - ../../shared/volumes/ollama/api/data:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=5m
+      - OLLAMA_NUM_PARALLEL=1
+      - OLLAMA_MAX_LOADED_MODELS=1   
+    restart: unless-stopped
+    networks:
+      - proxy
+    mem_limit: 6g
+    cpus: 3      
+networks:
+  proxy:
+    external: true
